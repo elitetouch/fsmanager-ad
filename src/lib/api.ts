@@ -627,6 +627,25 @@ export const endpoints = {
   deleteBreed: (id: string) =>
     apiData<{ breedId: string }>(api.delete(`/reference/breeds/${id}`)),
 
+  /**
+   * Words the farmers' apps are taught without shipping a release.
+   *
+   * There is no delete. A word that turns out to be wrong is switched
+   * off with `active: false`, which stops it reaching phones while
+   * keeping the record of who added it and when.
+   */
+  listVocabularyTerms: (params: Record<string, string | number | undefined>) =>
+    apiData<{
+      terms: VocabularyTermRow[];
+      kinds: string[];
+      namedKinds: string[];
+      meta: Paginated['meta'];
+    }>(api.get('/reference/vocabulary', { params })),
+  createVocabularyTerm: (payload: Partial<VocabularyTermRow>) =>
+    apiData<{ term: VocabularyTermRow }>(api.post('/reference/vocabulary', payload)),
+  updateVocabularyTerm: (id: string, payload: Partial<VocabularyTermRow>) =>
+    apiData<{ term: VocabularyTermRow }>(api.patch(`/reference/vocabulary/${id}`, payload)),
+
   // Reference data — Hatcheries
   listHatcheries: (params: Record<string, string | number | undefined>) =>
     apiData<{ hatcheries: HatcheryRow[]; meta: Paginated['meta'] }>(
@@ -1214,6 +1233,25 @@ export type AdminNotification = {
   payload: Record<string, unknown> | null;
   readAt: string | null;
   createdAt: string | null;
+};
+
+/**
+ * One word taught to every farmer's app.
+ *
+ * `token` is what the recogniser produces, lowercase with single
+ * spaces. `kind` is the record it means. `value` is the canonical
+ * name, and only vaccination and treatment carry one.
+ */
+export type VocabularyTermRow = {
+  id: string;
+  token: string;
+  kind: string;
+  value: string | null;
+  note: string | null;
+  active: boolean;
+  created_by_admin_id: string | null;
+  created_at?: string;
+  updated_at?: string;
 };
 
 export type BreedRow = {

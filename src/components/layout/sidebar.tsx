@@ -81,6 +81,7 @@ const REFERENCE: Item[] = [
   { href: '/reference/breeds', label: 'Breeds', icon: Bird, perm: 'reference.breeds.view' },
   { href: '/reference/hatcheries', label: 'Hatcheries', icon: BookOpen, perm: 'reference.hatcheries.view' },
   { href: '/reference/protocols', label: 'Vaccination protocols', icon: Stethoscope, perm: 'reference.protocols.view' },
+  { href: '/reference/vocabulary', label: 'App vocabulary', icon: MessageSquareText, perm: 'reference.vocabulary.view' },
 ];
 
 const DEVICES: Item[] = [

@@ -250,6 +250,17 @@ export const PERMISSION_CATALOG: PermissionGroup[] = [
         description: 'Create, edit, and deactivate breeds.',
       },
       {
+        key: 'reference.vocabulary.view',
+        label: 'View app vocabulary',
+        description: 'Browse the words the farmers\u2019 apps have been taught.',
+      },
+      {
+        key: 'reference.vocabulary.manage',
+        label: 'Manage app vocabulary',
+        description:
+          'Teach the apps a word, or switch one off. A term reaches every farmer on their next sync.',
+      },
+      {
         key: 'reference.hatcheries.view',
         label: 'View hatcheries catalog',
         description: 'Browse the global hatcheries list per country.',
